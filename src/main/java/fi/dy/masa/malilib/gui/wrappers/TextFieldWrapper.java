@@ -77,7 +77,7 @@ public class TextFieldWrapper<T extends GuiTextFieldGeneric> extends WidgetBase
 	@Deprecated
 	public void draw(GuiContext ctx)
 	{
-		this.textField.extractRenderState(ctx);
+		this.textField.extractRenderState(ctx.malilib$getGuiGraphics());
 	}
 
 	@Override
@@ -276,6 +276,6 @@ public class TextFieldWrapper<T extends GuiTextFieldGeneric> extends WidgetBase
 	@Override
 	public void render(GuiContext ctx, boolean selected)
 	{
-		this.textField.renderWrapper(ctx);
+		this.textField.renderWrapper(ctx.malilib$getGuiGraphics());
 	}
 }

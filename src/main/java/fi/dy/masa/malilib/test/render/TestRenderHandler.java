@@ -90,7 +90,7 @@ public class TestRenderHandler implements IRenderer
                 {
                     HudAlignment alignment = (HudAlignment) MaLiLibConfigs.Test.TEST_TEXT_ALIGNMENT.getOptionListValue();
                     List<String> list = getTestTextStrings();   // MaLiLibConfigs.Test.TEST_CONFIG_FLOAT.getFloatValue()
-                    ctx.renderText(4, 4, MaLiLibConfigs.Test.TEST_CONFIG_FLOAT.getFloatValue(), 0xFFE0E0E0, 0xA0505050, alignment, true, false, true, list);
+                    ctx.malilib$renderText(4, 4, MaLiLibConfigs.Test.TEST_CONFIG_FLOAT.getFloatValue(), 0xFFE0E0E0, 0xA0505050, alignment, true, false, true, list);
                 }
             }
         }

@@ -144,13 +144,13 @@ public class GuiKeybindSettings extends GuiDialogBase
     @Override
     protected void drawScreenBackground(GuiContext ctx)
     {
-        ctx.drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
+        ctx.malilib$drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
     }
 
     @Override
     protected void drawTitle(GuiContext ctx)
     {
-        ctx.drawStringWithShadow(this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
+        ctx.malilib$drawStringWithShadow(this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
     }
 
     @Override

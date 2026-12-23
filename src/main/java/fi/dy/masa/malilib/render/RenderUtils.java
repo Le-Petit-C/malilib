@@ -302,14 +302,14 @@ public class RenderUtils
     @Deprecated
     public static void drawRect(GuiContext ctx, int x, int y, int width, int height, int color, float scale)
     {
-        ctx.addSimpleElement(new MaLiLibBasicRectGuiElement(
+        ctx.malilib$addSimpleElement(new MaLiLibBasicRectGuiElement(
 		        GuiPipeline.DEFAULT,
 		        TextureSetup.noTexture(),
 		        new Matrix3x2f(ctx.pose()),
 		        x, y,
 		        width, height,
 		        scale, color,
-		        ctx.peekLastScissor())
+		        ctx.malilib$peekLastScissor())
         );
     }
 
@@ -379,7 +379,7 @@ public class RenderUtils
     public static void drawTexturedRect(GuiContext ctx, Identifier texture, int x, int y, int u, int v, int width, int height, float zLevel, int argb)
     {
         float pixelWidth = 0.00390625F;
-        Pair<GpuTextureView, GpuSampler> pair = ctx.bindTexture(texture);
+        Pair<GpuTextureView, GpuSampler> pair = ctx.malilib$bindTexture(texture);
 
         if (pair == null)
         {
@@ -387,15 +387,15 @@ public class RenderUtils
             return;
         }
 
-        ctx.addSimpleElement(new MaLiLibTexturedGuiElement(
+        ctx.malilib$addSimpleElement(new MaLiLibTexturedGuiElement(
 		        GuiPipeline.TEXTURED,
-                ctx.setupTexture(pair),
+                ctx.malilib$setupTexture(pair),
                 new Matrix3x2f(ctx.pose()),
                 x, y, x + width, y + height,
                 u * pixelWidth, (u + width) * pixelWidth,
                 v * pixelWidth, (v + height) * pixelWidth,
                 argb,
-                ctx.peekLastScissor())
+                ctx.malilib$peekLastScissor())
         );
     }
 
@@ -455,13 +455,13 @@ public class RenderUtils
 	@Deprecated
     public static void drawTexturedRectBatched(GuiContext ctx, @Nonnull Pair<GpuTextureView, GpuSampler> pair, int x, int y, int u, int v, int width, int height, float zLevel, int argb)
     {
-        ctx.addSimpleElement(new MaLiLibTexturedRectGuiElement(
+        ctx.malilib$addSimpleElement(new MaLiLibTexturedRectGuiElement(
 		        GuiPipeline.TEXTURED,
-				ctx.setupTexture(pair),
+				ctx.malilib$setupTexture(pair),
 				new Matrix3x2f(ctx.pose()),
 				x, y, u, v,
 				width, height, argb,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
     }
 
@@ -483,7 +483,7 @@ public class RenderUtils
 
                 for (String line : lines)
                 {
-                    int length = ctx.getStringWidth(line);
+                    int length = ctx.malilib$getStringWidth(line);
 
                     if (length > maxLineLength)
                     {
@@ -496,7 +496,7 @@ public class RenderUtils
 
             textLines = linesNew;
 
-            final int lineHeight = ctx.lineHeight() + 1;
+            final int lineHeight = ctx.malilib$lineHeight() + 1;
             int textHeight = textLines.size() * lineHeight - 2;
             int textStartX = x + 4;
             int textStartY = Math.max(8, y - textHeight - 6);
@@ -527,7 +527,7 @@ public class RenderUtils
             for (int i = 0; i < textLines.size(); ++i)
             {
                 String str = textLines.get(i);
-	            ctx.drawString(str, textStartX, textStartY, 0xFFFFFFFF, false);
+	            ctx.malilib$drawString(str, textStartX, textStartY, 0xFFFFFFFF, false);
                 textStartY += lineHeight;
             }
 
@@ -585,13 +585,13 @@ public class RenderUtils
 	@Deprecated
     public static void drawGradientRectBatched(GuiContext ctx, float left, float top, float right, float bottom, int startColor, int endColor)
     {
-        ctx.addSimpleElement(new MaLiLibGradientRectGuiElement(
+        ctx.malilib$addSimpleElement(new MaLiLibGradientRectGuiElement(
 		        GuiPipeline.DEFAULT,
                 TextureSetup.noTexture(),
                 new Matrix3x2f(ctx.pose()),
                 left, top, right, bottom,
                 startColor, endColor,
-                ctx.peekLastScissor())
+                ctx.malilib$peekLastScissor())
         );
     }
 
@@ -749,7 +749,7 @@ public class RenderUtils
     {
 //        Font fontRenderer = mc().font;
         final int scaledWidth = GuiUtils.getScaledWindowWidth();
-        final int lineHeight = ctx.lineHeight() + 2;
+        final int lineHeight = ctx.malilib$lineHeight() + 2;
         final int contentHeight = lines.size() * lineHeight - 2;
         final int bgMargin = 2;
 
@@ -786,7 +786,7 @@ public class RenderUtils
 
         for (String line : lines)
         {
-            final int width = ctx.getStringWidth(line);
+            final int width = ctx.malilib$getStringWidth(line);
 
             switch (alignment)
             {
@@ -810,10 +810,10 @@ public class RenderUtils
             if (useBackground)
             {
 //                drawRect(drawContext, x - bgMargin, y - bgMargin, width + bgMargin, bgMargin + fontRenderer.fontHeight, backgroundColor, (float) (scale * 2));
-                drawRect(ctx, x - bgMargin, y - bgMargin, width + bgMargin, bgMargin + ctx.lineHeight(), bgColor);
+                drawRect(ctx, x - bgMargin, y - bgMargin, width + bgMargin, bgMargin + ctx.malilib$lineHeight(), bgColor);
             }
 
-	        ctx.drawString(line, x, y, textColor, useShadow);
+	        ctx.malilib$drawString(line, x, y, textColor, useShadow);
         }
 
         if (scaled)
@@ -1981,7 +1981,7 @@ public class RenderUtils
             MapId mapId = data.get(DataComponents.MAP_ID);
 
             Identifier bgTexture = mapState == null ? TEXTURE_MAP_BACKGROUND : TEXTURE_MAP_BACKGROUND_CHECKERBOARD;
-            Pair<GpuTextureView, GpuSampler> pair = ctx.bindTexture(bgTexture);
+            Pair<GpuTextureView, GpuSampler> pair = ctx.malilib$bindTexture(bgTexture);
 
             if (pair == null)
             {
@@ -1989,14 +1989,14 @@ public class RenderUtils
                 return;
             }
 
-	        ctx.addSimpleElement(new MaLiLibLightTexturedGuiElement(
+	        ctx.malilib$addSimpleElement(new MaLiLibLightTexturedGuiElement(
 					GuiPipeline.TEXTURED,
-					ctx.setupTexture(pair),
+					ctx.malilib$setupTexture(pair),
 					new Matrix3x2f(ctx.pose()),
 					x1, y1, x2, y2,
 					0.0f, 1.0f, 0.0f, 1.0f,
 					-1, uv,
-					ctx.peekLastScissor())
+					ctx.malilib$peekLastScissor())
             );
 
             if (mapId != null && mapState != null)
@@ -2615,7 +2615,7 @@ public class RenderUtils
     {
         if (state.getBlock() == Blocks.AIR) { return; }
 
-	    ctx.addSpecialElement(
+	    ctx.malilib$addSpecialElement(
 				new MaLiLibBlockStateGuiElement(
 						state,
 //						new Vector3f((float) (x + 8.0), (float) (y + 8.0), (float) (z + 100.0)),
@@ -2624,7 +2624,7 @@ public class RenderUtils
 						size,
 						scale,
 						yOffset,
-						ctx.peekLastScissor()
+						ctx.malilib$peekLastScissor()
 				)
         );
     }

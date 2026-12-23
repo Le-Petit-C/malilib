@@ -1,28 +1,27 @@
 package fi.dy.masa.malilib.render;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.lang.Math;
+import java.util.*;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+
+import com.mojang.blaze3d.platform.cursor.CursorType;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.renderer.state.gui.*;
+import net.minecraft.client.renderer.state.gui.pip.*;
+import net.minecraft.network.chat.Style;
+import net.minecraft.world.item.*;
 import org.apache.commons.lang3.tuple.Pair;
-import org.joml.Matrix3x2f;
-import org.joml.Quaternionf;
+import org.joml.*;
 
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.client.renderer.state.gui.BlitRenderState;
-import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
-import net.minecraft.client.renderer.state.gui.GuiItemRenderState;
-import net.minecraft.client.renderer.state.gui.GuiTextRenderState;
-import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureResources;
@@ -30,9 +29,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -54,62 +50,33 @@ import fi.dy.masa.malilib.util.WorldUtils;
  * When you need a GuiGraphics, you can just use this in its place and move on.
  */
 @SuppressWarnings({"unused", "resource"})
-public class GuiContext extends GuiGraphicsExtractor
-{
-	private final GuiGraphicsExtractor guiGraphics;
-
-	public GuiContext(GuiGraphicsExtractor from)
-	{
-		super(from.minecraft, from.guiRenderState, from.mouseX, from.mouseY);
-
-		this.guiGraphics = from;
-		this.pendingCursor = from.pendingCursor;
-		this.deferredTooltip = from.deferredTooltip;
-		this.hoveredTextStyle = from.hoveredTextStyle;
-		this.preeditOverlay = from.preeditOverlay;
-		this.pose.set(from.pose);
-	}
-
+public interface GuiContext extends IGuiGraphicsExtractor {
 	/**
 	 * Create from GuiGraphics
 	 */
-	public static GuiContext fromGuiGraphics(GuiGraphicsExtractor gui)
+	static GuiContext fromGuiGraphics(GuiGraphicsExtractor gui)
 	{
-		if (gui instanceof GuiContext context)
-		{
-			return context;
-		}
-
-		return new GuiContext(gui);
+		return (GuiContext)gui;
 	}
 
 	/**
 	 * Get as GuiGraphics
 	 * @return ()
 	 */
-	public GuiGraphicsExtractor getGuiGraphics()
-	{
-        return this.guiGraphics;
-    }
+	GuiGraphicsExtractor malilib$getGuiGraphics();
 
-	public Minecraft mc()
+	default CursorType pendingCursor() { return malilib$getGuiGraphics().pendingCursor; }
+	default @Nullable Runnable deferredTooltip() { return malilib$getGuiGraphics().deferredTooltip; }
+	default @Nullable Style hoveredTextStyle() { return malilib$getGuiGraphics().hoveredTextStyle; }
+	default @Nullable Style clickableTextStyle() { return malilib$getGuiGraphics().clickableTextStyle; }
+	default @Nullable Renderable preeditOverlay() { return malilib$getGuiGraphics().preeditOverlay; }
+
+	default Minecraft malilib$mc()
 	{
 		return Minecraft.getInstance();
 	}
 
-	@Override
-	public int mouseX()
-	{
-		return this.mouseX;
-	}
-
-	@Override
-	public int mouseY()
-	{
-		return this.mouseY;
-	}
-
-	public Font fontRenderer()
+	default Font malilib$fontRenderer()
 	{
 		return Minecraft.getInstance().font;
 	}
@@ -119,10 +86,10 @@ public class GuiContext extends GuiGraphicsExtractor
 	 * @param id ()
 	 * @return ()
 	 */
-	public Pair<GpuTextureView, GpuSampler> bindTexture(@Nullable Identifier id)
+	default Pair<GpuTextureView, GpuSampler> malilib$bindTexture(@Nullable Identifier id)
 	{
 		if (id == null) return null;
-		TextureHandle tex = this.mc().getTextureManager().getTexture(id);
+		TextureHandle tex = this.malilib$mc().getTextureManager().getTexture(id);
 
 		if (tex != null && tex instanceof TextureResources res)
 		{
@@ -141,7 +108,7 @@ public class GuiContext extends GuiGraphicsExtractor
 	 * @param stack ()
 	 * @return ()
 	 */
-	public List<Component> itemTooltips(ItemStack stack)
+	default List<Component> malilib$itemTooltips(ItemStack stack)
 	{
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null || mc.player == null) return List.of();
@@ -158,72 +125,72 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Send 'up()' to GuiRenderState()
 	 */
-	public void elementUp()
+	default void malilib$elementUp()
 	{
-		this.guiRenderState.up();
+		malilib$getGuiGraphics().guiRenderState.up();
 	}
 
 	/**
 	 * Add a Basic GUI Element
 	 * @param element ()
 	 */
-	public void addSimpleElement(GuiElementRenderState element)
+	default void malilib$addSimpleElement(GuiElementRenderState element)
 	{
-		this.guiRenderState.addGuiElement(element);
+		malilib$getGuiGraphics().guiRenderState.addGuiElement(element);
 	}
 
 	/**
 	 * Add a Special GUI Element
 	 * @param specialElement ()
 	 */
-	public void addSpecialElement(PictureInPictureRenderState specialElement)
+	default void malilib$addSpecialElement(PictureInPictureRenderState specialElement)
 	{
-		this.guiRenderState.addPicturesInPictureState(specialElement);
+		malilib$getGuiGraphics().guiRenderState.addPicturesInPictureState(specialElement);
 	}
 
 	/**
 	 * Add an Item GUI Element
 	 * @param itemElement ()
 	 */
-	public void addItemElement(GuiItemRenderState itemElement)
+	default void malilib$addItemElement(GuiItemRenderState itemElement)
 	{
-		this.guiRenderState.addItem(itemElement);
+		malilib$getGuiGraphics().guiRenderState.addItem(itemElement);
 	}
 
 	/**
 	 * Add a Text GUI Element
 	 * @param textElement ()
 	 */
-	public void addTextElement(GuiTextRenderState textElement)
+	default void malilib$addTextElement(GuiTextRenderState textElement)
 	{
-		this.guiRenderState.addText(textElement);
+		malilib$getGuiGraphics().guiRenderState.addText(textElement);
 	}
 
 	/**
 	 * Add a 'prepared' Text Element
 	 * @param element ()
 	 */
-	public void addPreparedTextElement(GuiElementRenderState element)
+	default void malilib$addPreparedTextElement(GuiElementRenderState element)
 	{
-		this.guiRenderState.addGlyphToCurrentLayer(element);
+		malilib$getGuiGraphics().guiRenderState.addGlyphToCurrentLayer(element);
 	}
 
 	/**
 	 * Add a Textured Quad GUI Element
 	 * @param element ()
 	 */
-	public void addSimpleElementToCurrentLayer(BlitRenderState element)
+	default void malilib$addSimpleElementToCurrentLayer(BlitRenderState element)
 	{
-		this.guiRenderState.addBlitToCurrentLayer(element);
+		malilib$getGuiGraphics().guiRenderState.addBlitToCurrentLayer(element);
 	}
 
 	/**
 	 * Push the Scissor Stack
 	 * @param rect ()
 	 */
-	public void pushScissor(@Nonnull ScreenRectangle rect)
+	default void malilib$pushScissor(@Nonnull ScreenRectangle rect)
 	{
-		this.scissorStack.push(rect);
+		malilib$getGuiGraphics().scissorStack.push(rect);
 	}
 
 	/**
@@ -232,26 +199,26 @@ public class GuiContext extends GuiGraphicsExtractor
 	 * @param y ()
 	 * @return ()
 	 */
-	public boolean containsScissor(int x, int y)
+	default boolean malilib$containsScissor(int x, int y)
 	{
-		return this.scissorStack.containsPoint(x, y);
+		return malilib$getGuiGraphics().scissorStack.containsPoint(x, y);
 	}
 
 	/**
 	 * Peek the last Scissor Stack
 	 * @return ()
 	 */
-	public ScreenRectangle peekLastScissor()
+	default ScreenRectangle malilib$peekLastScissor()
 	{
-		return this.scissorStack.peek();
+		return malilib$getGuiGraphics().scissorStack.peek();
 	}
 
 	/**
 	 * Pop the last Scissor Stack
 	 */
-	public void popScissor()
+	default void malilib$popScissor()
 	{
-		this.scissorStack.pop();
+		malilib$getGuiGraphics().scissorStack.pop();
 	}
 
 	/**
@@ -260,7 +227,7 @@ public class GuiContext extends GuiGraphicsExtractor
 	 * @param pair ()
 	 * @return ()
 	 */
-	public TextureSetup setupTexture(Pair<GpuTextureView, GpuSampler> pair)
+	default TextureSetup malilib$setupTexture(Pair<GpuTextureView, GpuSampler> pair)
 	{
 		return TextureSetup.singleTexture(pair.getLeft(), pair.getRight());
 	}
@@ -272,86 +239,86 @@ public class GuiContext extends GuiGraphicsExtractor
 	 * @param texture ()
 	 * @return ()
 	 */
-	public TextureSetup setupTextureOrEmpty(@Nullable Identifier texture)
+	default TextureSetup malilib$setupTextureOrEmpty(@Nullable Identifier texture)
 	{
-		Pair<GpuTextureView, GpuSampler> pair = this.bindTexture(texture);
+		Pair<GpuTextureView, GpuSampler> pair = this.malilib$bindTexture(texture);
 		if (pair == null) return TextureSetup.noTexture();
-		return setupTexture(pair);
+		return malilib$setupTexture(pair);
 	}
 
-	public void drawOutlinedBox(int x, int y, int width, int height, int colorBg, int colorBorder)
+	default void malilib$drawOutlinedBox(int x, int y, int width, int height, int colorBg, int colorBorder)
 	{
 		// Draw the background
-		drawRect(x, y, width, height, colorBg);
+		malilib$drawRect(x, y, width, height, colorBg);
 
 		// Draw the fgBorder
-		drawOutline(x - 1, y - 1, width + 2, height + 2, colorBorder);
+		malilib$drawOutline(x - 1, y - 1, width + 2, height + 2, colorBorder);
 	}
 
-	public void drawOutlinedBox(int x, int y, int width, int height, float scale, int colorBg, int colorBorder)
+	default void malilib$drawOutlinedBox(int x, int y, int width, int height, float scale, int colorBg, int colorBorder)
 	{
 		// Draw the background
-		drawRect(x, y, width, height, colorBg, scale);
+		malilib$drawRect(x, y, width, height, colorBg, scale);
 
 		// Draw the fgBorder
-		drawOutline(x - 1, y - 1, width + 2, height + 2, scale, colorBorder);
+		malilib$drawOutline(x - 1, y - 1, width + 2, height + 2, scale, colorBorder);
 	}
 
-	public void drawOutline(int x, int y, int width, int height, int colorBorder)
+	default void malilib$drawOutline(int x, int y, int width, int height, int colorBorder)
 	{
-		drawOutline(x, y, width, height, 1, colorBorder);
+		malilib$drawOutline(x, y, width, height, 1, colorBorder);
 	}
 
-	public void drawOutline(int x, int y, int width, int height, float scale, int colorBorder)
+	default void malilib$drawOutline(int x, int y, int width, int height, float scale, int colorBorder)
 	{
-		drawOutline(x, y, width, height, scale, 1, colorBorder);
+		malilib$drawOutline(x, y, width, height, scale, 1, colorBorder);
 	}
 
 	@SuppressWarnings("SuspiciousNameCombination")
-    public void drawOutline(int x, int y, int width, int height, int borderWidth, int colorBorder)
+    default void malilib$drawOutline(int x, int y, int width, int height, int borderWidth, int colorBorder)
 	{
-		drawRect(x, y, borderWidth, height, colorBorder); // left edge
-		drawRect(x + width - borderWidth, y, borderWidth, height, colorBorder); // right edge
-		drawRect(x + borderWidth, y, width - 2 * borderWidth, borderWidth, colorBorder); // top edge
-		drawRect(x + borderWidth, y + height - borderWidth, width - 2 * borderWidth, borderWidth, colorBorder); // bottom edge
+		malilib$drawRect(x, y, borderWidth, height, colorBorder); // left edge
+		malilib$drawRect(x + width - borderWidth, y, borderWidth, height, colorBorder); // right edge
+		malilib$drawRect(x + borderWidth, y, width - 2 * borderWidth, borderWidth, colorBorder); // top edge
+		malilib$drawRect(x + borderWidth, y + height - borderWidth, width - 2 * borderWidth, borderWidth, colorBorder); // bottom edge
 	}
 
 	@SuppressWarnings("SuspiciousNameCombination")
-	public void drawOutline(int x, int y, int width, int height, float scale, int borderWidth, int colorBorder)
+	default void malilib$drawOutline(int x, int y, int width, int height, float scale, int borderWidth, int colorBorder)
 	{
-		drawRect(x, y, borderWidth, height, colorBorder, scale); // left edge
-		drawRect(x + width - borderWidth, y, borderWidth, height, colorBorder, scale); // right edge
-		drawRect(x + borderWidth, y, width - 2 * borderWidth, borderWidth, colorBorder, scale); // top edge
-		drawRect(x + borderWidth, y + height - borderWidth, width - 2 * borderWidth, borderWidth, colorBorder, scale); // bottom edge
+		malilib$drawRect(x, y, borderWidth, height, colorBorder, scale); // left edge
+		malilib$drawRect(x + width - borderWidth, y, borderWidth, height, colorBorder, scale); // right edge
+		malilib$drawRect(x + borderWidth, y, width - 2 * borderWidth, borderWidth, colorBorder, scale); // top edge
+		malilib$drawRect(x + borderWidth, y + height - borderWidth, width - 2 * borderWidth, borderWidth, colorBorder, scale); // bottom edge
 	}
 	
-	public void drawRect(int x, int y, int width, int height, int color)
+	default void malilib$drawRect(int x, int y, int width, int height, int color)
 	{
-		drawRect(x, y, width, height, color, 1.0f);
+		malilib$drawRect(x, y, width, height, color, 1.0f);
 	}
 	
-	public void drawRect(int x, int y, int width, int height, int color, float scale)
+	default void malilib$drawRect(int x, int y, int width, int height, int color, float scale)
 	{
-		this.addSimpleElement(new MaLiLibBasicRectGuiElement(
+		this.malilib$addSimpleElement(new MaLiLibBasicRectGuiElement(
 				GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(this.pose()),
 				x, y,
 				width, height,
 				scale, color,
-				this.peekLastScissor())
+				this.malilib$peekLastScissor())
 		);
 	}
 
-	public void drawTexturedRect(Identifier texture, int x, int y, int u, int v, int width, int height)
+	default void malilib$drawTexturedRect(Identifier texture, int x, int y, int u, int v, int width, int height)
 	{
-		drawTexturedRect(texture, x, y, u, v, width, height, -1);
+		malilib$drawTexturedRect(texture, x, y, u, v, width, height, -1);
 	}
 
-	public void drawTexturedRect(Identifier texture, int x, int y, int u, int v, int width, int height, int argb)
+	default void malilib$drawTexturedRect(Identifier texture, int x, int y, int u, int v, int width, int height, int argb)
 	{
 		float pixelWidth = 0.00390625F;
-		Pair<GpuTextureView, GpuSampler> pair = this.bindTexture(texture);
+		Pair<GpuTextureView, GpuSampler> pair = this.malilib$bindTexture(texture);
 
 		if (pair == null)
 		{
@@ -359,45 +326,45 @@ public class GuiContext extends GuiGraphicsExtractor
 			return;
 		}
 
-		this.addSimpleElement(new MaLiLibTexturedGuiElement(
+		this.malilib$addSimpleElement(new MaLiLibTexturedGuiElement(
 				GuiPipeline.TEXTURED,
-				this.setupTexture(pair),
+				this.malilib$setupTexture(pair),
 				new Matrix3x2f(this.pose()),
 				x, y, x + width, y + height,
 				u * pixelWidth, (u + width) * pixelWidth,
 				v * pixelWidth, (v + height) * pixelWidth,
 				argb,
-				this.peekLastScissor())
+				this.malilib$peekLastScissor())
 		);
 	}
 
 	/**
 	 * New GuiGraphics-based DrawTexturedBatched
 	 */
-	public void drawTexturedRectBatched(@Nonnull Pair<GpuTextureView, GpuSampler> pair, int x, int y, int u, int v, int width, int height)
+	default void malilib$drawTexturedRectBatched(@Nonnull Pair<GpuTextureView, GpuSampler> pair, int x, int y, int u, int v, int width, int height)
 	{
-		drawTexturedRectBatched(pair, x, y, u, v, width, height, -1);
+		malilib$drawTexturedRectBatched(pair, x, y, u, v, width, height, -1);
 	}
 
 	/**
 	 * New GuiGraphics-based DrawTexturedBatched
 	 */
-	public void drawTexturedRectBatched(@Nonnull Pair<GpuTextureView, GpuSampler> pair, int x, int y, int u, int v, int width, int height, int argb)
+	default void malilib$drawTexturedRectBatched(@Nonnull Pair<GpuTextureView, GpuSampler> pair, int x, int y, int u, int v, int width, int height, int argb)
 	{
-		this.addSimpleElement(new MaLiLibTexturedRectGuiElement(
+		this.malilib$addSimpleElement(new MaLiLibTexturedRectGuiElement(
 				GuiPipeline.TEXTURED,
-				this.setupTexture(pair),
+				this.malilib$setupTexture(pair),
 				new Matrix3x2f(this.pose()),
 				x, y, u, v,
 				width, height, argb,
-				this.peekLastScissor())
+				this.malilib$peekLastScissor())
 		);
 	}
 
 	/**
 	 * Draw a 'Hover Text' Bubble object, similar to Vanilla.
 	 */
-	public void drawHoverText(int x, int y, List<String> textLines)
+	default void malilib$drawHoverText(int x, int y, List<String> textLines)
 	{
 		RenderUtils.drawHoverText(this, x, y, textLines);
 	}
@@ -405,7 +372,7 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Draw a 'Hover Text' Bubble object, similar to Vanilla.
 	 */
-	public void drawHoverText(int x, int y, Component text)
+	default void malilib$drawHoverText(int x, int y, Component text)
 	{
 		RenderUtils.drawHoverText(this, x, y, text);
 	}
@@ -413,7 +380,7 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Draw a 'Hover Text' Bubble object, similar to Vanilla.
 	 */
-	public void drawHoverTextAtMouse(List<String> textLines)
+	default void malilib$drawHoverTextAtMouse(List<String> textLines)
 	{
 		RenderUtils.drawHoverText(this, this.mouseX(), this.mouseY(), textLines);
 	}
@@ -421,7 +388,7 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Draw a 'Hover Text' Bubble object, similar to Vanilla.
 	 */
-	public void drawHoverTextAtMouse(Component text)
+	default void malilib$drawHoverTextAtMouse(Component text)
 	{
 		RenderUtils.drawHoverText(this, this.mouseX(), this.mouseY(), text);
 	}
@@ -429,50 +396,50 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Draw a Gradient Rect Element
 	 */
-	public void drawGradientRectBatched(float left, float top, float right, float bottom, int startColor, int endColor)
+	default void malilib$drawGradientRectBatched(float left, float top, float right, float bottom, int startColor, int endColor)
 	{
-		this.addSimpleElement(new MaLiLibGradientRectGuiElement(
+		this.malilib$addSimpleElement(new MaLiLibGradientRectGuiElement(
 				GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(this.pose()),
 				left, top, right, bottom,
 				startColor, endColor,
-				this.peekLastScissor())
+				this.malilib$peekLastScissor())
 		);
 	}
 
 	/**
 	 * Render a Centered String (GUI)
 	 */
-	public void drawCenteredString(int x, int y, int color, String text)
+	default void malilib$drawCenteredString(int x, int y, int color, String text)
 	{
-		this.centeredText(mc().font, text, x, y, color);
+		this.centeredText(malilib$mc().font, text, x, y, color);
 	}
 
 	/**
 	 * Render a Horizontal Line (GUI)
 	 */
-	public void drawHorizontalLine(int x, int y, int width, int color)
+	default void malilib$drawHorizontalLine(int x, int y, int width, int color)
 	{
-		drawRect(x, y, width, 1, color);
+		malilib$drawRect(x, y, width, 1, color);
 	}
 
 	/**
 	 * Render a Vertical Line (GUI)
 	 */
-	public void drawVerticalLine(int x, int y, int height, int color)
+	default void malilib$drawVerticalLine(int x, int y, int height, int color)
 	{
-		drawRect(x, y, 1, height, color);
+		malilib$drawRect(x, y, 1, height, color);
 	}
 
 	/**
 	 * Render a Texture Atlas Sprite (GUI)
 	 */
-	public void renderSprite(Identifier atlas, Identifier texture, int x, int y, int width, int height)
+	default void malilib$renderSprite(Identifier atlas, Identifier texture, int x, int y, int width, int height)
 	{
 		if (texture != null)
 		{
-			TextureAtlasSprite sprite = mc().getAtlasManager().getAtlasOrThrow(atlas).getSprite(texture);
+			TextureAtlasSprite sprite = malilib$mc().getAtlasManager().getAtlasOrThrow(atlas).getSprite(texture);
 
             this.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, width, height, -1);
         }
@@ -481,10 +448,10 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Render Text (GUI)
 	 */
-	public void renderText(int x, int y, int color, String text)
+	default void malilib$renderText(int x, int y, int color, String text)
 	{
 		String[] parts = text.split("\\\\n");
-		Font textRenderer = mc().font;
+		Font textRenderer = malilib$mc().font;
 
 		for (String line : parts)
 		{
@@ -496,19 +463,19 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Render Text (GUI)
 	 */
-	public void renderText(int x, int y, int color, Component text)
+	default void malilib$renderText(int x, int y, int color, Component text)
 	{
-		this.text(mc().font, text, x, y, color, true);
+		this.text(malilib$mc().font, text, x, y, color, true);
 	}
 
 	/**
 	 * Render Text (GUI)
 	 */
-	public void renderText(int x, int y, int color, List<String> lines)
+	default void malilib$renderText(int x, int y, int color, List<String> lines)
 	{
 		if (lines.isEmpty() == false)
 		{
-			Font textRenderer = mc().font;
+			Font textRenderer = malilib$mc().font;
 
 			for (String line : lines)
 			{
@@ -521,10 +488,10 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Render Scaled Text with a background (GUI)
 	 */
-	public int renderText(int xOff, int yOff, double scale,
-								 int textColor, int bgColor, HudAlignment alignment,
-								 boolean useBackground, boolean useShadow,
-								 List<String> lines)
+	default int malilib$renderText(int xOff, int yOff, double scale,
+	                               int textColor, int bgColor, HudAlignment alignment,
+	                               boolean useBackground, boolean useShadow,
+	                               List<String> lines)
 	{
 		return RenderUtils.renderText(this, xOff, yOff, scale,
 				textColor, bgColor, alignment, useBackground,
@@ -534,7 +501,7 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Render Scaled Text with a background (GUI)
 	 */
-	public int renderText(
+	default int malilib$renderText(
 								 int xOff, int yOff, double scale,
 								 int textColor, int bgColor, HudAlignment alignment,
 								 boolean useBackground, boolean useShadow, boolean useStatusShift,
@@ -548,10 +515,10 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Render Scaled Text with a background (GUI)
 	 */
-	public int renderText(int xOff, int yOff, double scale,
-								 int textColor, int bgColor, HudAlignment alignment,
-								 boolean useBackground, boolean useShadow,
-								 Component text)
+	default int malilib$renderText(int xOff, int yOff, double scale,
+	                               int textColor, int bgColor, HudAlignment alignment,
+	                               boolean useBackground, boolean useShadow,
+	                               Component text)
 	{
 		return RenderUtils.renderText(this, xOff, yOff, scale,
 				textColor, bgColor, alignment,
@@ -562,10 +529,10 @@ public class GuiContext extends GuiGraphicsExtractor
 	/**
 	 * Render Scaled Text with a background (GUI)
 	 */
-	public int renderText(int xOff, int yOff, double scale,
-						  int textColor, int bgColor, HudAlignment alignment, 
-						  boolean useBackground, boolean useShadow, boolean useStatusShift, 
-						  Component text)
+	default int malilib$renderText(int xOff, int yOff, double scale,
+	                               int textColor, int bgColor, HudAlignment alignment,
+	                               boolean useBackground, boolean useShadow, boolean useStatusShift,
+	                               Component text)
 	{
 		return RenderUtils.renderText(this, xOff, yOff, scale,
 				textColor, bgColor, alignment,
@@ -573,31 +540,31 @@ public class GuiContext extends GuiGraphicsExtractor
 				text);
 	}
 
-	public void renderModel(int x, int y, BlockState state)
+	default void malilib$renderModel(int x, int y, BlockState state)
 	{
-		renderModel(x, y, 16, state, 0.75F, 0.50F);
+		malilib$renderModel(x, y, 16, state, 0.75F, 0.50F);
 		// scale: 0.625f ?
 	}
 
-	public void renderModel(int x, int y, BlockState state, float scale)
+	default void malilib$renderModel(int x, int y, BlockState state, float scale)
 	{
-		renderModel(x, y, 16, state, scale, 0.0F);
+		malilib$renderModel(x, y, 16, state, scale, 0.0F);
 		// scale: 0.625f ?
 	}
 
-	public void renderModel(int x, int y, int size, BlockState state, float scale, float yOffset)
+	default void malilib$renderModel(int x, int y, int size, BlockState state, float scale, float yOffset)
 	{
-		renderModel(x, y, size, state, scale, yOffset, 30 * (float) (Math.PI / 180), 225 * (float) (Math.PI / 180), 0);
+		malilib$renderModel(x, y, size, state, scale, yOffset, 30 * (float) (Math.PI / 180), 225 * (float) (Math.PI / 180), 0);
 	}
 
-	public void renderModel(int x, int y, int size, BlockState state, float scale, float yOffset, float angleX, float angleY, float angleZ)
+	default void malilib$renderModel(int x, int y, int size, BlockState state, float scale, float yOffset, float angleX, float angleY, float angleZ)
 	{
 		if (state.getBlock() == Blocks.AIR)
 		{
 			return;
 		}
 
-		this.addSpecialElement(
+		this.malilib$addSpecialElement(
 				new MaLiLibBlockStateGuiElement(
 						state,
 //						new Vector3f((float) (x + 8.0), (float) (y + 8.0), (float) (z + 100.0)),
@@ -606,7 +573,7 @@ public class GuiContext extends GuiGraphicsExtractor
 						size,
 						scale,
 						yOffset,
-						this.peekLastScissor()
+						this.malilib$peekLastScissor()
 				)
 		);
 	}
@@ -617,217 +584,217 @@ public class GuiContext extends GuiGraphicsExtractor
 	 * ==========================================================================================>>>
 	 */
 
-	public int lineHeight()
+	default int malilib$lineHeight()
 	{
-		return this.fontRenderer().lineHeight;
+		return this.malilib$fontRenderer().lineHeight;
 	}
 
-	public int getStringWidth(final String str)
+	default int malilib$getStringWidth(final String str)
 	{
-		return this.fontRenderer().width(str);
+		return this.malilib$fontRenderer().width(str);
 	}
 
-	public int getStringWidth(final Component text)
+	default int malilib$getStringWidth(final Component text)
 	{
-		return this.fontRenderer().width(text);
+		return this.malilib$fontRenderer().width(text);
 	}
 
-	public int getStringWidth(final FormattedCharSequence text)
+	default int malilib$getStringWidth(final FormattedCharSequence text)
 	{
-		return this.fontRenderer().width(text);
+		return this.malilib$fontRenderer().width(text);
 	}
 
-	public void drawString(@Nullable final String str, final int x, final int y, final int color)
+	default void malilib$drawString(@Nullable final String str, final int x, final int y, final int color)
 	{
-		this.text(this.fontRenderer(), str, x, y, color, true);
+		this.text(this.malilib$fontRenderer(), str, x, y, color, true);
 	}
 
-	public void drawString(@Nullable final String str, final int x, final int y, final int color, final boolean shadow)
+	default void malilib$drawString(@Nullable final String str, final int x, final int y, final int color, final boolean shadow)
 	{
-		this.text(this.fontRenderer(), str, x, y, color, shadow);
+		this.text(this.malilib$fontRenderer(), str, x, y, color, shadow);
 	}
 
-	public void drawString(final FormattedCharSequence str, final int x, final int y, final int color)
+	default void malilib$drawString(final FormattedCharSequence str, final int x, final int y, final int color)
 	{
-		this.text(this.fontRenderer(), str, x, y, color, true);
+		this.text(this.malilib$fontRenderer(), str, x, y, color, true);
 	}
 
-	public void drawString(final FormattedCharSequence str, final int x, final int y, final int color, final boolean shadow)
+	default void malilib$drawString(final FormattedCharSequence str, final int x, final int y, final int color, final boolean shadow)
 	{
-		this.text(this.fontRenderer(), str, x, y, color, shadow);
+		this.text(this.malilib$fontRenderer(), str, x, y, color, shadow);
 	}
 
-	public void drawString(final Component str, final int x, final int y, final int color)
+	default void malilib$drawString(final Component str, final int x, final int y, final int color)
 	{
-		this.text(this.fontRenderer(), str, x, y, color, true);
+		this.text(this.malilib$fontRenderer(), str, x, y, color, true);
 	}
 
-	public void drawString(final Component str, final int x, final int y, final int color, final boolean shadow)
+	default void malilib$drawString(final Component str, final int x, final int y, final int color, final boolean shadow)
 	{
-		this.text(this.fontRenderer(), str, x, y, color, shadow);
+		this.text(this.malilib$fontRenderer(), str, x, y, color, shadow);
 	}
 
-	public void drawString(final Font font, @Nullable final String str, final int x, final int y, final int color)
+	default void malilib$drawString(final Font font, @Nullable final String str, final int x, final int y, final int color)
 	{
 		this.text(font, str, x, y, color, true);
 	}
 
-	public void drawString(final Font font, @Nullable final String str, final int x, final int y, final int color, final boolean shadow)
+	default void malilib$drawString(final Font font, @Nullable final String str, final int x, final int y, final int color, final boolean shadow)
 	{
 		this.text(font, str, x, y, color, shadow);
 	}
 
-	public void drawString(final Font font, final FormattedCharSequence str, final int x, final int y, final int color)
+	default void malilib$drawString(final Font font, final FormattedCharSequence str, final int x, final int y, final int color)
 	{
 		this.text(font, str, x, y, color, true);
 	}
 
-	public void drawString(final Font font, final FormattedCharSequence str, final int x, final int y, final int color, final boolean shadow)
+	default void malilib$drawString(final Font font, final FormattedCharSequence str, final int x, final int y, final int color, final boolean shadow)
 	{
 		this.text(font, str, x, y, color, shadow);
 	}
 
-	public void drawString(final Font font, final Component str, final int x, final int y, final int color)
+	default void malilib$drawString(final Font font, final Component str, final int x, final int y, final int color)
 	{
 		this.text(font, str, x, y, color, true);
 	}
 
-	public void drawString(final Font font, final Component str, final int x, final int y, final int color, final boolean shadow)
+	default void malilib$drawString(final Font font, final Component str, final int x, final int y, final int color, final boolean shadow)
 	{
 		this.text(font, str, x, y, color, shadow);
 	}
 
-	public void drawStringWithShadow(final String str, final int x, final int y, final int color)
+	default void malilib$drawStringWithShadow(final String str, final int x, final int y, final int color)
 	{
-		this.text(this.fontRenderer(), str, x, y, color, true);
+		this.text(this.malilib$fontRenderer(), str, x, y, color, true);
 	}
 
-	public void drawStringWithShadow(final Component text, final int x, final int y, final int color)
+	default void malilib$drawStringWithShadow(final Component text, final int x, final int y, final int color)
 	{
-		this.text(this.fontRenderer(), text, x, y, color, true);
+		this.text(this.malilib$fontRenderer(), text, x, y, color, true);
 	}
 
-	public void drawStringWithShadow(final FormattedCharSequence text, final int x, final int y, final int color)
+	default void malilib$drawStringWithShadow(final FormattedCharSequence text, final int x, final int y, final int color)
 	{
-		this.text(this.fontRenderer(), text, x, y, color, true);
+		this.text(this.malilib$fontRenderer(), text, x, y, color, true);
 	}
 
-	public void drawStringWithShadow(final Font font, final String str, final int x, final int y, final int color)
+	default void malilib$drawStringWithShadow(final Font font, final String str, final int x, final int y, final int color)
 	{
 		this.text(font, str, x, y, color, true);
 	}
 
-	public void drawStringWithShadow(final Font font, final Component text, final int x, final int y, final int color)
+	default void malilib$drawStringWithShadow(final Font font, final Component text, final int x, final int y, final int color)
 	{
 		this.text(font, text, x, y, color, true);
 	}
 
-	public void drawStringWithShadow(final Font font, final FormattedCharSequence text, final int x, final int y, final int color)
+	default void malilib$drawStringWithShadow(final Font font, final FormattedCharSequence text, final int x, final int y, final int color)
 	{
 		this.text(font, text, x, y, color, true);
 	}
 
-	public void drawCenteredString(final String str, final int x, final int y, final int color)
+	default void malilib$drawCenteredString(final String str, final int x, final int y, final int color)
 	{
-		this.centeredText(this.fontRenderer(), str, x, y, color);
+		this.centeredText(this.malilib$fontRenderer(), str, x, y, color);
 	}
 
-	public void drawCenteredString(final Component text, final int x, final int y, final int color)
+	default void malilib$drawCenteredString(final Component text, final int x, final int y, final int color)
 	{
-		this.centeredText(this.fontRenderer(), text, x, y, color);
+		this.centeredText(this.malilib$fontRenderer(), text, x, y, color);
 	}
 
-	public void drawCenteredString(final FormattedCharSequence text, final int x, final int y, final int color)
+	default void malilib$drawCenteredString(final FormattedCharSequence text, final int x, final int y, final int color)
 	{
-		this.centeredText(this.fontRenderer(), text, x, y, color);
+		this.centeredText(this.malilib$fontRenderer(), text, x, y, color);
 	}
 
-	public void drawCenteredString(final Font font, final String str, final int x, final int y, final int color)
+	default void malilib$drawCenteredString(final Font font, final String str, final int x, final int y, final int color)
 	{
 		this.centeredText(font, str, x, y, color);
 	}
 
-	public void drawCenteredString(final Font font, final Component text, final int x, final int y, final int color)
+	default void malilib$drawCenteredString(final Font font, final Component text, final int x, final int y, final int color)
 	{
 		this.centeredText(font, text, x, y, color);
 	}
 
-	public void drawCenteredString(final Font font, final FormattedCharSequence text, final int x, final int y, final int color)
+	default void malilib$drawCenteredString(final Font font, final FormattedCharSequence text, final int x, final int y, final int color)
 	{
 		this.centeredText(font, text, x, y, color);
 	}
 
-	public void renderItem(final ItemStack stack, final int x, final int y)
+	default void malilib$renderItem(final ItemStack stack, final int x, final int y)
 	{
 		this.item(stack, x, y);
 	}
 
-	public void renderItemDecorations(final ItemStack stack, final int x, final int y)
+	default void malilib$renderItemDecorations(final ItemStack stack, final int x, final int y)
 	{
-		this.itemDecorations(this.fontRenderer(), stack, x, y);
+		this.itemDecorations(this.malilib$fontRenderer(), stack, x, y);
 	}
 
-	public void renderItemDecorations(final Font font, final ItemStack stack, final int x, final int y)
+	default void malilib$renderItemDecorations(final Font font, final ItemStack stack, final int x, final int y)
 	{
 		this.itemDecorations(font, stack, x, y);
 	}
 
-	public void renderTooltip(final Component text, final int xo, final int yo)
+	default void malilib$renderTooltip(final Component text, final int xo, final int yo)
 	{
-		this.setTooltipForNextFrame(this.fontRenderer(), text, xo, yo, null);
+		this.setTooltipForNextFrame(this.malilib$fontRenderer(), text, xo, yo, null);
 	}
 
-	public void renderTooltip(final Component text, final int xo, final int yo, @Nullable final Identifier style)
+	default void malilib$renderTooltip(final Component text, final int xo, final int yo, @Nullable final Identifier style)
 	{
-		this.setTooltipForNextFrame(this.fontRenderer(), text, xo, yo, style);
+		this.setTooltipForNextFrame(this.malilib$fontRenderer(), text, xo, yo, style);
 	}
 
-	public void renderTooltip(final List<Component> lines, final int xo, final int yo)
+	default void malilib$renderTooltip(final List<Component> lines, final int xo, final int yo)
 	{
-		this.setComponentTooltipForNextFrame(this.fontRenderer(), lines, xo, yo, null);
+		this.setComponentTooltipForNextFrame(this.malilib$fontRenderer(), lines, xo, yo, null);
 	}
 
-	public void renderTooltip(final List<Component> lines, final int xo, final int yo, @Nullable final Identifier style)
+	default void malilib$renderTooltip(final List<Component> lines, final int xo, final int yo, @Nullable final Identifier style)
 	{
-		this.setComponentTooltipForNextFrame(this.fontRenderer(), lines, xo, yo, style);
+		this.setComponentTooltipForNextFrame(this.malilib$fontRenderer(), lines, xo, yo, style);
 	}
 
-	public void renderTooltip(final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style)
+	default void malilib$renderTooltip(final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style)
 	{
-		this.tooltip(this.fontRenderer(), lines, xo, yo, positioner, style, 0);
+		this.tooltip(this.malilib$fontRenderer(), lines, xo, yo, positioner, style, 0);
 	}
 
-	public void renderTooltip(final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style, int extraSpace)
+	default void malilib$renderTooltip(final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style, int extraSpace)
 	{
-		this.tooltip(this.fontRenderer(), lines, xo, yo, positioner, style, extraSpace);
+		this.tooltip(this.malilib$fontRenderer(), lines, xo, yo, positioner, style, extraSpace);
 	}
 
-	public void renderTooltip(final Font font, final Component text, final int xo, final int yo)
+	default void malilib$renderTooltip(final Font font, final Component text, final int xo, final int yo)
 	{
 		this.setTooltipForNextFrame(font, text, xo, yo, null);
 	}
 
-	public void renderTooltip(final Font font, final Component text, final int xo, final int yo, @Nullable final Identifier style)
+	default void malilib$renderTooltip(final Font font, final Component text, final int xo, final int yo, @Nullable final Identifier style)
 	{
 		this.setTooltipForNextFrame(font, text, xo, yo, style);
 	}
 
-	public void renderTooltip(final Font font, final List<Component> lines, final int xo, final int yo)
+	default void malilib$renderTooltip(final Font font, final List<Component> lines, final int xo, final int yo)
 	{
 		this.setComponentTooltipForNextFrame(font, lines, xo, yo, null);
 	}
 
-	public void renderTooltip(final Font font, final List<Component> lines, final int xo, final int yo, @Nullable final Identifier style)
+	default void malilib$renderTooltip(final Font font, final List<Component> lines, final int xo, final int yo, @Nullable final Identifier style)
 	{
 		this.setComponentTooltipForNextFrame(font, lines, xo, yo, style);
 	}
 
-	public void renderTooltip(final Font font, final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style)
+	default void malilib$renderTooltip(final Font font, final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style)
 	{
 		this.tooltip(font, lines, xo, yo, positioner, style, 0);
 	}
 
-	public void renderTooltip(final Font font, final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style, int extraSpace)
+	default void malilib$renderTooltip(final Font font, final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, @Nullable final Identifier style, int extraSpace)
 	{
 		this.tooltip(font, lines, xo, yo, positioner, style, extraSpace);
 	}

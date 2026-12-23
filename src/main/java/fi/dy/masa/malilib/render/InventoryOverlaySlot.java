@@ -112,7 +112,7 @@ public record InventoryOverlaySlot(@Nonnull ItemStack stack, boolean locked, @No
 		ctx.pose().translate(x, y);
 		ctx.pose().scale(scale, scale);
 		ctx.item(this.stack().copy(), 0, 0);
-		ctx.itemDecorations(ctx.fontRenderer(), this.stack().copy(), 0, 0);
+		ctx.itemDecorations(ctx.malilib$fontRenderer(), this.stack().copy(), 0, 0);
 		ctx.pose().popMatrix();
 	}
 
@@ -143,20 +143,20 @@ public record InventoryOverlaySlot(@Nonnull ItemStack stack, boolean locked, @No
 				// 18x18 Slot with a colored inset, and optional fgBorder
 				if (this.border())
 				{
-					ctx.drawRect(x + 1, y + 1, size - 2, size - 2, this.color().getIntValue());
+					ctx.malilib$drawRect(x + 1, y + 1, size - 2, size - 2, this.color().getIntValue());
 
 					if (this.borderColor() != null)
 					{
-						ctx.drawOutline(x, y, size, size, 1, this.borderColor().getIntValue() | 0xFF000000);
+						ctx.malilib$drawOutline(x, y, size, size, 1, this.borderColor().getIntValue() | 0xFF000000);
 					}
 					else
 					{
-						ctx.drawOutline(x, y, size, size, 1, this.color().getIntValue() | 0xFF000000);
+						ctx.malilib$drawOutline(x, y, size, size, 1, this.color().getIntValue() | 0xFF000000);
 					}
 				}
 				else
 				{
-					ctx.drawRect(x, y, size, size, this.color().getIntValue());
+					ctx.malilib$drawRect(x, y, size, size, this.color().getIntValue());
 				}
 			}
 		}

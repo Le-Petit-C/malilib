@@ -215,11 +215,11 @@ public abstract class GuiBase extends Screen implements IMessageConsumer, IStrin
         this.drawHoverTexts(ctx);
         this.drawGuiMessages(ctx);
 
-        if (extractor.pendingCursor == CursorType.DEFAULT) extractor.pendingCursor = ctx.pendingCursor;
-        if (extractor.deferredTooltip == null) extractor.deferredTooltip = ctx.deferredTooltip;
-        if (extractor.hoveredTextStyle == null) extractor.hoveredTextStyle = ctx.hoveredTextStyle;
-        if (extractor.clickableTextStyle == null) extractor.clickableTextStyle = ctx.clickableTextStyle;
-        if (extractor.preeditOverlay == null) extractor.preeditOverlay = ctx.preeditOverlay;
+        if (extractor.pendingCursor == CursorType.DEFAULT) extractor.pendingCursor = ctx.pendingCursor();
+        if (extractor.deferredTooltip == null) extractor.deferredTooltip = ctx.deferredTooltip();
+        if (extractor.hoveredTextStyle == null) extractor.hoveredTextStyle = ctx.hoveredTextStyle();
+        if (extractor.clickableTextStyle == null) extractor.clickableTextStyle = ctx.clickableTextStyle();
+        if (extractor.preeditOverlay == null) extractor.preeditOverlay = ctx.preeditOverlay();
     }
 
     @Override
@@ -676,7 +676,7 @@ public abstract class GuiBase extends Screen implements IMessageConsumer, IStrin
     protected void drawScreenBackground(GuiContext ctx)
     {
         // Draw the dark background
-        ctx.drawRect(0, 0, this.width, this.height, TOOLTIP_BACKGROUND);
+        ctx.malilib$drawRect(0, 0, this.width, this.height, TOOLTIP_BACKGROUND);
     }
 
     /**
@@ -694,16 +694,16 @@ public abstract class GuiBase extends Screen implements IMessageConsumer, IStrin
     {
         if (blur)
         {
-            super.extractBlurredBackground(ctx.getGuiGraphics());
+            super.extractBlurredBackground(ctx.malilib$getGuiGraphics());
         }
 
 //        RenderUtils.drawTexturedRect(ctx, GuiBase.BG_TEXTURE, topX, topY, 0, 0, width, height, true);
-        super.extractMenuBackground(ctx.getGuiGraphics(), topX, topY, width, height);
+        super.extractMenuBackground(ctx.malilib$getGuiGraphics(), topX, topY, width, height);
     }
 
     protected void drawTitle(GuiContext ctx)
     {
-        ctx.drawString(this.getTitleString(), LEFT, TOP, COLOR_WHITE);
+        ctx.malilib$drawString(this.getTitleString(), LEFT, TOP, COLOR_WHITE);
     }
 
     protected void drawContents(GuiContext ctx)
@@ -760,7 +760,7 @@ public abstract class GuiBase extends Screen implements IMessageConsumer, IStrin
             {
                 if (hoverable.hasHoverText(ctx.mouseX(), ctx.mouseY()) && widget.isMouseOver(ctx.mouseX(), ctx.mouseY()))
                 {
-                    ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), hoverable.getHoverStrings(ctx.mouseX(), ctx.mouseY()));
+                    ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), hoverable.getHoverStrings(ctx.mouseX(), ctx.mouseY()));
                 }
             }
 
@@ -844,7 +844,7 @@ public abstract class GuiBase extends Screen implements IMessageConsumer, IStrin
     @Deprecated
     public void drawString(GuiContext ctx, String text, int x, int y, int color)
     {
-        ctx.text(ctx.fontRenderer(), text, x, y, color, false);
+        ctx.text(ctx.malilib$fontRenderer(), text, x, y, color, false);
     }
 
     /**
@@ -853,7 +853,7 @@ public abstract class GuiBase extends Screen implements IMessageConsumer, IStrin
     @Deprecated
     public void drawStringWithShadow(GuiContext ctx, String text, int x, int y, int color)
     {
-        ctx.text(ctx.fontRenderer(), text, x, y, color, true);
+        ctx.text(ctx.malilib$fontRenderer(), text, x, y, color, true);
     }
 
     public int getMaxPrettyNameLength(List<? extends IConfigBase> configs)

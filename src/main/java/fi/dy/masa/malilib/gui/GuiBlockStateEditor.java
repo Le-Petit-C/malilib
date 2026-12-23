@@ -277,7 +277,7 @@ public class GuiBlockStateEditor extends GuiDialogSplitBase
 
 	private void drawBlockStateInGui(GuiContext ctx)
 	{
-		ctx.renderModel(this.modelX + 1, this.modelY + 1, this.modelSize, this.blockState, 0.75F, 0.0625F, 0.125f * Mth.PI, ((Util.getMillis() % 16000f) / 16000f) * Mth.TWO_PI, Mth.PI);
+		ctx.malilib$renderModel(this.modelX + 1, this.modelY + 1, this.modelSize, this.blockState, 0.75F, 0.0625F, 0.125f * Mth.PI, ((Util.getMillis() % 16000f) / 16000f) * Mth.TWO_PI, Mth.PI);
 //		RenderUtils.renderModelInGui(ctx, this.modelX + 1, this.modelY + 1, this.modelSize, this.blockState, 0.75F, 0.0F, 0, 0, 0);
 	}
 
@@ -285,18 +285,18 @@ public class GuiBlockStateEditor extends GuiDialogSplitBase
 	protected void drawScreenBackground(GuiContext ctx)
 	{
 		// Background
-		ctx.drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogTotalWidth, this.dialogTotalHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
+		ctx.malilib$drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogTotalWidth, this.dialogTotalHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
 		this.drawDividerBars(ctx);
 
 		// Model Display Box
-		ctx.drawOutlinedBox(this.modelX, this.modelY, (this.modelSize), (this.modelSize), 0xFF202020, COLOR_HORIZONTAL_BAR);
+		ctx.malilib$drawOutlinedBox(this.modelX, this.modelY, (this.modelSize), (this.modelSize), 0xFF202020, COLOR_HORIZONTAL_BAR);
 	}
 
 	@Override
 	protected void drawTitle(GuiContext ctx)
 	{
 //		this.drawStringWithShadow(ctx, this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
-		ctx.drawStringWithShadow(this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
+		ctx.malilib$drawStringWithShadow(this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
 	}
 
 	@Override

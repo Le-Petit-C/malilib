@@ -164,7 +164,7 @@ public class WidgetSearchBar extends WidgetBase
 
         if (this.searchOpen)
         {
-            this.searchBox.extractRenderState(ctx.getGuiGraphics());
+            this.searchBox.extractRenderState(ctx.malilib$getGuiGraphics());
         }
     }
 }

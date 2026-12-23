@@ -48,7 +48,7 @@ public class WidgetColorIndicator extends WidgetBase
     public void postRenderHovered(GuiContext ctx, boolean selected)
     {
         super.postRenderHovered(ctx, selected);
-        ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), this.hoverText);
+        ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), this.hoverText);
     }
 
     @Override
@@ -60,8 +60,8 @@ public class WidgetColorIndicator extends WidgetBase
         int width = this.getWidth();
         int height = this.getHeight();
 
-        ctx.drawRect(x    , y    , width    , height    , 0xFFFFFFFF);
-        ctx.drawRect(x + 1, y + 1, width - 2, height - 2, 0xFF000000);
-        ctx.drawRect(x + 2, y + 2, width - 4, height - 4, 0xFF000000 | this.config.getIntegerValue());
+        ctx.malilib$drawRect(x    , y    , width    , height    , 0xFFFFFFFF);
+        ctx.malilib$drawRect(x + 1, y + 1, width - 2, height - 2, 0xFF000000);
+        ctx.malilib$drawRect(x + 2, y + 2, width - 4, height - 4, 0xFF000000 | this.config.getIntegerValue());
     }
 }

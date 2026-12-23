@@ -121,7 +121,7 @@ public class ButtonGeneric extends ButtonBase
             int y = this.y + (this.height - this.icon.getHeight()) / 2;
             int u = this.icon.getU() + this.getTextureOffset(this.hovered) * this.icon.getWidth(); // FIXME: What happened here.
 
-            ctx.drawTexturedRect(this.icon.getTexture(), x, y, u, this.icon.getV(), this.icon.getWidth(), this.icon.getHeight());
+            ctx.malilib$drawTexturedRect(this.icon.getTexture(), x, y, u, this.icon.getV(), this.icon.getWidth(), this.icon.getHeight());
         }
     }
 

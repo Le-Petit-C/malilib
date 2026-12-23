@@ -96,12 +96,12 @@ public class WidgetLabel extends WidgetBase
             int xStart = this.x - this.borderSize;
             int yStart = this.y - this.borderSize;
 
-            ctx.drawRect(xStart, yStart, bgWidth, bgHeight, this.backgroundColor);
+            ctx.malilib$drawRect(xStart, yStart, bgWidth, bgHeight, this.backgroundColor);
 
-            ctx.drawHorizontalLine(xStart, yStart           , bgWidth, this.borderULColor);
-            ctx.drawHorizontalLine(xStart, yStart + bgHeight, bgWidth, this.borderBRColor);
-            ctx.drawVerticalLine(xStart          , yStart, bgHeight, this.borderULColor);
-            ctx.drawVerticalLine(xStart + bgWidth, yStart, bgHeight, this.borderBRColor);
+            ctx.malilib$drawHorizontalLine(xStart, yStart           , bgWidth, this.borderULColor);
+            ctx.malilib$drawHorizontalLine(xStart, yStart + bgHeight, bgWidth, this.borderBRColor);
+            ctx.malilib$drawVerticalLine(xStart          , yStart, bgHeight, this.borderULColor);
+            ctx.malilib$drawVerticalLine(xStart + bgWidth, yStart, bgHeight, this.borderBRColor);
         }
     }
 }

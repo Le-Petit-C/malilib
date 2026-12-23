@@ -78,7 +78,7 @@ public class GuiScrollBar
     {
         if (this.renderScrollbarBackground)
         {
-            ctx.drawRect(xPosition, yPosition, width, height, this.backgroundColor);
+            ctx.malilib$drawRect(xPosition, yPosition, width, height, this.backgroundColor);
         }
 
         if (totalHeight > 0)
@@ -96,12 +96,12 @@ public class GuiScrollBar
                 int w = this.barTexture.getWidth();
                 int h = this.barTexture.getHeight();
 
-                ctx.drawTexturedRect(this.barTexture.getTexture(), xPosition + 1, barPosition                , u, v        , w, barHeight - 2);
-                ctx.drawTexturedRect(this.barTexture.getTexture(), xPosition + 1, barPosition + barHeight - 2, u, v + h - 2, w, 2);
+                ctx.malilib$drawTexturedRect(this.barTexture.getTexture(), xPosition + 1, barPosition                , u, v        , w, barHeight - 2);
+                ctx.malilib$drawTexturedRect(this.barTexture.getTexture(), xPosition + 1, barPosition + barHeight - 2, u, v + h - 2, w, 2);
             }
             else
             {
-                ctx.drawRect(xPosition + 1, barPosition, width - 2, barHeight, this.foregroundColor);
+                ctx.malilib$drawRect(xPosition + 1, barPosition, width - 2, barHeight, this.foregroundColor);
             }
 
             this.mouseOver = ctx.mouseX() > xPosition && ctx.mouseX() < xPosition + width && ctx.mouseY() > barPosition && ctx.mouseY() < barPosition + barHeight;

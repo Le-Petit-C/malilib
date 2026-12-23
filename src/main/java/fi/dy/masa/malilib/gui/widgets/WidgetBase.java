@@ -203,27 +203,27 @@ public abstract class WidgetBase
 
     public void drawString(GuiContext ctx, int x, int y, int color, String text)
     {
-	    ctx.drawString(text, x, y, color, false);
+	    ctx.malilib$drawString(text, x, y, color, false);
     }
 
     public void drawCenteredString(GuiContext ctx, int x, int y, int color, String text)
     {
-	    ctx.drawString(text, x - this.getStringWidth(text) / 2, y, color, false);
+	    ctx.malilib$drawString(text, x - this.getStringWidth(text) / 2, y, color, false);
     }
 
     public void drawStringWithShadow(GuiContext ctx, int x, int y, int color, String text)
     {
-	    ctx.drawStringWithShadow(text, x, y, color);
+	    ctx.malilib$drawStringWithShadow(text, x, y, color);
     }
 
     public void drawCenteredStringWithShadow(GuiContext ctx, int x, int y, int color, String text)
     {
-	    ctx.drawCenteredString(text, x, y, color);
+	    ctx.malilib$drawCenteredString(text, x, y, color);
     }
 
     public void drawBackgroundMask(GuiContext ctx)
     {
-        ctx.drawTexturedRect(GuiBase.BG_TEXTURE, this.x + 1, this.y + 1, 0, 0, this.width - 2, this.height - 2);
+        ctx.malilib$drawTexturedRect(GuiBase.BG_TEXTURE, this.x + 1, this.y + 1, 0, 0, this.width - 2, this.height - 2);
     }
 
     public void render(GuiContext ctx, boolean selected)

@@ -81,20 +81,20 @@ public abstract class GuiTextInputBase extends GuiDialogBase
     {
         if (this.getParent() != null)
         {
-            this.getParent().extractRenderState(ctx.getGuiGraphics());
+            this.getParent().extractRenderState(ctx.malilib$getGuiGraphics());
         }
 
 	    ctx.pose().pushMatrix();
         // 1.f
 	    ctx.pose().translate(0, 0);
 
-        ctx.drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xE0000000, COLOR_HORIZONTAL_BAR);
+        ctx.malilib$drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xE0000000, COLOR_HORIZONTAL_BAR);
 
         // Draw the title
-        ctx.drawStringWithShadow(this.getTitleString(), this.dialogLeft + 10, this.dialogTop + 4, COLOR_WHITE);
+        ctx.malilib$drawStringWithShadow(this.getTitleString(), this.dialogLeft + 10, this.dialogTop + 4, COLOR_WHITE);
 
         //super.drawScreen();
-        this.textField.extractRenderState(ctx.getGuiGraphics());
+        this.textField.extractRenderState(ctx.malilib$getGuiGraphics());
 
 	    ctx.pose().popMatrix();
     }

@@ -202,7 +202,7 @@ public abstract class ButtonBase extends WidgetBase implements IHoverable
 
         if (this.hasHoverText(ctx.mouseX(), ctx.mouseY()) && this.isMouseOver(ctx.mouseX(), ctx.mouseY()))
         {
-            ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), this.getHoverStrings(ctx.mouseX(), ctx.mouseY()));
+            ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), this.getHoverStrings(ctx.mouseX(), ctx.mouseY()));
         }
     }
 }

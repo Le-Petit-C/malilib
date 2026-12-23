@@ -156,7 +156,7 @@ public abstract class WidgetConfigOptionBase<TYPE> extends WidgetListEntryBase<T
     {
         if (this.textField != null)
         {
-            this.textField.textField().extractRenderState(ctx.getGuiGraphics());
+            this.textField.textField().extractRenderState(ctx.malilib$getGuiGraphics());
         }
     }
 }

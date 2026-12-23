@@ -20,7 +20,7 @@ public class WidgetIcon extends WidgetBase
 
         if (selected)
         {
-            ctx.drawOutlinedBox(this.x, this.y, this.width, this.height, 0x20C0C0C0, 0xE0FFFFFF);
+            ctx.malilib$drawOutlinedBox(this.x, this.y, this.width, this.height, 0x20C0C0C0, 0xE0FFFFFF);
         }
     }
 }

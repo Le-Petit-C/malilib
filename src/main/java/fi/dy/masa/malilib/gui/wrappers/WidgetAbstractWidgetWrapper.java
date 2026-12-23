@@ -138,7 +138,7 @@ public class WidgetAbstractWidgetWrapper<T extends AbstractWidget> extends Widge
 	@Override
 	public void render(GuiContext ctx, boolean selected)
 	{
-		this.wrapped.extractRenderState(ctx);
+		this.wrapped.extractRenderState(ctx.malilib$getGuiGraphics());
 	}
 
 	@Override

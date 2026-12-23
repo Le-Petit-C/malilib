@@ -47,6 +47,6 @@ public class WidgetHoverComponent extends WidgetBase
     public void postRenderHovered(GuiContext ctx, boolean selected)
     {
         super.postRenderHovered(ctx, selected);
-        ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), this.text);
+        ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), this.text);
     }
 }

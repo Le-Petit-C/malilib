@@ -933,7 +933,7 @@ public class StringUtils
     @Deprecated
     public static void drawString(GuiContext ctx, int x, int y, int color, String text)
     {
-	    ctx.drawString(text, x, y, color, false);
+	    ctx.malilib$drawString(text, x, y, color, false);
     }
 
     /**

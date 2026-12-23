@@ -89,17 +89,17 @@ public class WidgetKeybindSettings extends WidgetBase implements IHoverable
         int y = this.y;
 
         int edgeColor = this.keybind.areSettingsModified() ? 0xFFFFBB33 : 0xFFFFFFFF;
-        ctx.drawRect(x, y, 20, 20, edgeColor);
-        ctx.drawRect(x + 1, y + 1, 18, 18, 0xFF000000);
+        ctx.malilib$drawRect(x, y, 20, 20, edgeColor);
+        ctx.malilib$drawRect(x + 1, y + 1, 18, 18, 0xFF000000);
 
         x += 1;
         y += 1;
 
-        ctx.drawTexturedRect(TEXTURE, x, y,  0,  v1, w, w);
-        ctx.drawTexturedRect(TEXTURE, x, y,  18, v2, w, w);
-        ctx.drawTexturedRect(TEXTURE, x, y,  36, v3, w, w);
-        ctx.drawTexturedRect(TEXTURE, x, y,  54, v4, w, w);
-        ctx.drawTexturedRect(TEXTURE, x, y,  72, v5, w, w);
+        ctx.malilib$drawTexturedRect(TEXTURE, x, y,  0,  v1, w, w);
+        ctx.malilib$drawTexturedRect(TEXTURE, x, y,  18, v2, w, w);
+        ctx.malilib$drawTexturedRect(TEXTURE, x, y,  36, v3, w, w);
+        ctx.malilib$drawTexturedRect(TEXTURE, x, y,  54, v4, w, w);
+        ctx.malilib$drawTexturedRect(TEXTURE, x, y,  72, v5, w, w);
     }
 
     @Override

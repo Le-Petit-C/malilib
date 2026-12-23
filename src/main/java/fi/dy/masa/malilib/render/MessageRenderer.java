@@ -128,13 +128,13 @@ public class MessageRenderer
             if (this.useBackground)
             {
                 int bw = this.useBorder ? 1 : 0;
-                ctx.drawTexturedRect(BG_TEXTURE, x + bw, y + bw, 0, 0, boxWidth - 2 * bw, boxHeight - 2 * bw);
-                ctx.drawRect(x + bw, y + bw, boxWidth - 2 * bw, boxHeight - 2 * bw, this.backgroundColor);
+                ctx.malilib$drawTexturedRect(BG_TEXTURE, x + bw, y + bw, 0, 0, boxWidth - 2 * bw, boxHeight - 2 * bw);
+                ctx.malilib$drawRect(x + bw, y + bw, boxWidth - 2 * bw, boxHeight - 2 * bw, this.backgroundColor);
             }
 
             if (this.useBorder)
             {
-                ctx.drawOutline(x, y, boxWidth, boxHeight, this.borderColor);
+                ctx.malilib$drawOutline(x, y, boxWidth, boxHeight, this.borderColor);
             }
 
             x += 10;

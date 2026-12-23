@@ -385,7 +385,7 @@ public class WidgetDropDownList<T> extends WidgetBase
         matrixStackIn.translate(0, 0);
         //RenderSystem.applyModelViewMatrix();
 
-        ctx.drawOutlinedBox(this.x + 1, this.y, this.width - 2, this.height - 1, 0xFF101010, 0xFFC0C0C0);
+        ctx.malilib$drawOutlinedBox(this.x + 1, this.y, this.width - 2, this.height - 1, 0xFF101010, 0xFFC0C0C0);
 
         String str = this.getDisplayString(this.getSelectedEntry());
         int txtX = this.x + 4;
@@ -399,12 +399,12 @@ public class WidgetDropDownList<T> extends WidgetBase
             this.renderOpen(ctx, txtX, txtY);
 
             MaLiLibIcons i = MaLiLibIcons.ARROW_UP;
-            ctx.drawTexturedRect(MaLiLibIcons.TEXTURE, this.x + this.width - 16, this.y + 1, i.getU() + i.getWidth(), i.getV(), i.getWidth(), i.getHeight());
+            ctx.malilib$drawTexturedRect(MaLiLibIcons.TEXTURE, this.x + this.width - 16, this.y + 1, i.getU() + i.getWidth(), i.getV(), i.getWidth(), i.getHeight());
         }
         else
         {
             MaLiLibIcons i = MaLiLibIcons.ARROW_DOWN;
-            ctx.drawTexturedRect(MaLiLibIcons.TEXTURE, this.x + this.width - 16, this.y + 1, i.getU() + i.getWidth(), i.getV(), i.getWidth(), i.getHeight());
+            ctx.malilib$drawTexturedRect(MaLiLibIcons.TEXTURE, this.x + this.width - 16, this.y + 1, i.getU() + i.getWidth(), i.getV(), i.getWidth(), i.getHeight());
         }
 
         matrixStack.popMatrix();
@@ -425,7 +425,7 @@ public class WidgetDropDownList<T> extends WidgetBase
         }
 
 //        RenderUtils.drawOutline(ctx, this.x, this.y + this.height, this.width, visibleEntries * this.height + 2, 0xFFE0E0E0);
-        ctx.drawOutlinedBox(this.x + 1, this.y + this.height, this.width - 2, visibleEntries * this.height, 0xFF101010, 0xFFE0E0E0);
+        ctx.malilib$drawOutlinedBox(this.x + 1, this.y + this.height, this.width - 2, visibleEntries * this.height, 0xFF101010, 0xFFE0E0E0);
 
         int y = this.y + this.height;
         int startIndex = Math.max(0, this.scrollBar.getValue());
@@ -452,12 +452,12 @@ public class WidgetDropDownList<T> extends WidgetBase
                 bg = 0x60FFFFFF;
             }
 
-            ctx.drawRect(this.x, y, maxWidthEntry-2, this.height, bg);
+            ctx.malilib$drawRect(this.x, y, maxWidthEntry-2, this.height, bg);
 
             if (this.keyboardSelectionIndex == i && this.filteredEntries.size() > 1)
             {
-                ctx.drawRect(this.x+1, y, 2, this.height, 0xFFEE1111);
-                ctx.drawRect(this.x+maxWidthEntry-4, y, 2, this.height, 0xFFEE1111);
+                ctx.malilib$drawRect(this.x+1, y, 2, this.height, 0xFFEE1111);
+                ctx.malilib$drawRect(this.x+maxWidthEntry-4, y, 2, this.height, 0xFFEE1111);
             }
 
             str = this.getDisplayString(list.get(i));
@@ -473,7 +473,7 @@ public class WidgetDropDownList<T> extends WidgetBase
             int h = visibleEntries * this.height + 1;
             int totalHeight = Math.max(h, list.size() * this.height);
 
-            ctx.drawRect(x-1, y, 1, h, 0xFFE0E0E0);
+            ctx.malilib$drawRect(x-1, y, 1, h, 0xFFE0E0E0);
             this.scrollBar.render(ctx, x, y, this.scrollbarWidth, h, totalHeight);
         }
     }
@@ -489,7 +489,7 @@ public class WidgetDropDownList<T> extends WidgetBase
             int txtX = this.x + 4;
             int txtY = this.y + this.height / 2 - this.fontHeight / 2;
 
-            ctx.elementUp();
+            ctx.malilib$elementUp();
             this.renderOpen(ctx, txtX, txtY);
         }
     }

@@ -175,12 +175,12 @@ public class WidgetLockedListEditEntry extends WidgetConfigOptionBase<String>
 
         if (this.isOdd)
         {
-            ctx.drawRect(this.x, this.y, this.width, this.height, 0x20FFFFFF);
+            ctx.malilib$drawRect(this.x, this.y, this.width, this.height, 0x20FFFFFF);
         }
         // Draw a slightly lighter background for even entries
         else
         {
-            ctx.drawRect(this.x, this.y, this.width, this.height, 0x30FFFFFF);
+            ctx.malilib$drawRect(this.x, this.y, this.width, this.height, 0x30FFFFFF);
         }
 
         this.drawSubWidgets(ctx);

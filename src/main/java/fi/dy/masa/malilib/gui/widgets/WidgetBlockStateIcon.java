@@ -58,7 +58,7 @@ public class WidgetBlockStateIcon extends WidgetBase
 	public void postRenderHovered(GuiContext ctx, boolean selected)
 	{
 		super.postRenderHovered(ctx, selected);
-		ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), this.hoverText);
+		ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), this.hoverText);
 	}
 
 	@Override
@@ -70,8 +70,8 @@ public class WidgetBlockStateIcon extends WidgetBase
 		int width = this.getWidth();
 		int height = this.getHeight();
 
-		ctx.drawRect(x    , y    , width    , height    , 0xFFFFFFFF);
-		ctx.drawRect(x + 1, y + 1, width - 2, height - 2, 0xFF000000);
+		ctx.malilib$drawRect(x    , y    , width    , height    , 0xFFFFFFFF);
+		ctx.malilib$drawRect(x + 1, y + 1, width - 2, height - 2, 0xFF000000);
 
 		final ItemStack stack = this.createItemStackForRendering();
 

@@ -128,7 +128,7 @@ public class TestInventoryOverlayHandler implements IInventoryOverlayHandler
 	public @Nullable InventoryOverlayContext getRenderContext(GuiContext ctx, ProfilerFiller profiler)
 	{
 		profiler.push(this.getClass().getName() + "_inventory_overlay");
-		this.getTargetInventory(ctx.mc());
+		this.getTargetInventory(ctx.malilib$mc());
 
 		if (!this.isEmpty())
 		{

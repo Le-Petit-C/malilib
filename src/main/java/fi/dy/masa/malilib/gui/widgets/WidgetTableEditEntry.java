@@ -435,11 +435,11 @@ public class WidgetTableEditEntry extends WidgetConfigOptionBase<TableRow>
 
 		if (this.isOdd)
 		{
-			ctx.drawRect(this.x, this.y, this.width, this.height, 0x20FFFFFF);
+			ctx.malilib$drawRect(this.x, this.y, this.width, this.height, 0x20FFFFFF);
 		}
 		else
 		{
-			ctx.drawRect(this.x, this.y, this.width, this.height, 0x30FFFFFF);
+			ctx.malilib$drawRect(this.x, this.y, this.width, this.height, 0x30FFFFFF);
 		}
 
 		this.drawSubWidgets(ctx);
@@ -448,7 +448,7 @@ public class WidgetTableEditEntry extends WidgetConfigOptionBase<TableRow>
 		{
 			if (wrapper != null)
 			{
-				wrapper.textField().extractRenderState(ctx.getGuiGraphics());
+				wrapper.textField().extractRenderState(ctx.malilib$getGuiGraphics());
 			}
 		}
 		for (Pair<@NotNull ConfigButtonKeybind, @NotNull WidgetKeybindSettings> pair : this.keybindWidgets)
@@ -477,7 +477,7 @@ public class WidgetTableEditEntry extends WidgetConfigOptionBase<TableRow>
             {
                 if (correspondingLabel.comment().isEmpty() == false)
                 {
-					ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), Collections.singletonList(correspondingLabel.comment()));
+					ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), Collections.singletonList(correspondingLabel.comment()));
                 }
             }
         }

@@ -82,7 +82,7 @@ public enum MaLiLibIcons implements IGuiIcon
             v += this.hoverOffV;
         }
 
-        ctx.drawTexturedRect(this.getTexture(), x, y, u, v, this.w, this.h);
+        ctx.malilib$drawTexturedRect(this.getTexture(), x, y, u, v, this.w, this.h);
     }
 
     @Override

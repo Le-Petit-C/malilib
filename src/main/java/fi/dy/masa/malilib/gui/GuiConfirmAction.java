@@ -93,21 +93,21 @@ public class GuiConfirmAction extends GuiDialogBase implements ICompletionListen
     {
         if (this.getParent() != null)
         {
-            this.getParent().extractRenderState(ctx.getGuiGraphics());
+            this.getParent().extractRenderState(ctx.malilib$getGuiGraphics());
         }
 
 	    ctx.pose().pushMatrix();
 	    ctx.pose().translate(0, 0);
 
-        ctx.drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xF0000000, COLOR_HORIZONTAL_BAR);
+        ctx.malilib$drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xF0000000, COLOR_HORIZONTAL_BAR);
 
         // Draw the title
-        ctx.drawStringWithShadow(this.getTitleString(), this.dialogLeft + 10, this.dialogTop + 4, COLOR_WHITE);
+        ctx.malilib$drawStringWithShadow(this.getTitleString(), this.dialogLeft + 10, this.dialogTop + 4, COLOR_WHITE);
         int y = this.dialogTop + 20;
 
         for (String text : this.messageLines)
         {
-            ctx.drawString(text, this.dialogLeft + 10, y, this.textColor);
+            ctx.malilib$drawString(text, this.dialogLeft + 10, y, this.textColor);
             y += this.fontHeight + 1;
         }
 

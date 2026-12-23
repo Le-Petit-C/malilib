@@ -134,21 +134,21 @@ public abstract class GuiTextInputStackedMultiLineBase extends GuiDialogBase
     {
         if (this.getParent() != null)
         {
-            this.getParent().extractRenderState(ctx.getGuiGraphics());
+            this.getParent().extractRenderState(ctx.malilib$getGuiGraphics());
         }
 
 	    ctx.pose().pushMatrix();
         // 1.f
 	    ctx.pose().translate(0, 0);
 
-        ctx.drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xE0000000, COLOR_HORIZONTAL_BAR);
+        ctx.malilib$drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xE0000000, COLOR_HORIZONTAL_BAR);
 
         // Draw the title
-        ctx.drawStringWithShadow(this.getTitleString(), this.dialogLeft + 10, this.dialogTop + 4, COLOR_WHITE);
+        ctx.malilib$drawStringWithShadow(this.getTitleString(), this.dialogLeft + 10, this.dialogTop + 4, COLOR_WHITE);
 
         //super.drawScreen(mouseX, mouseY, partialTicks);
-        this.textField1.extractRenderState(ctx.getGuiGraphics());
-        this.textField2.extractRenderState(ctx.getGuiGraphics());
+        this.textField1.extractRenderState(ctx.malilib$getGuiGraphics());
+        this.textField2.extractRenderState(ctx.malilib$getGuiGraphics());
 
 	    ctx.pose().popMatrix();
     }

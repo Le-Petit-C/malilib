@@ -62,7 +62,7 @@ public enum TestFileIcons implements IGuiIcon, IFileBrowserIconProvider
 	@Override
 	public void renderAt(GuiContext ctx, int x, int y, boolean enabled, boolean selected)
 	{
-		ctx.drawTexturedRect(this.getTexture(), x, y, this.u, this.v, this.w, this.h);
+		ctx.malilib$drawTexturedRect(this.getTexture(), x, y, this.u, this.v, this.w, this.h);
 	}
 
 	@Override

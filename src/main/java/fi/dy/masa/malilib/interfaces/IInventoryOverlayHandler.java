@@ -79,7 +79,7 @@ public interface IInventoryOverlayHandler
 	{
 		Screen screen = new InventoryOverlayScreen(this.getModId(), context, shulkerBGColors, villagerBGColors);
 		screen.init(0, 0);
-		screen.extractRenderState(ctx);
+		screen.extractRenderState(ctx.malilib$getGuiGraphics());
 	}
 
 	default void renderInventoryOverlay(GuiContext ctx, InventoryOverlayContext context, boolean shulkerBGColors)

@@ -110,12 +110,12 @@ public class WidgetTestBlockStateListEntry extends WidgetListEntrySortable<GuiTe
         }
 
         // Background
-        ctx.drawRect(this.x, this.y, this.width, this.height, color);
+        ctx.malilib$drawRect(this.x, this.y, this.width, this.height, color);
 
         // Selected Indicator
         if (selected)
         {
-            ctx.drawOutline(this.x, this.y, this.width, this.height, 0xFFE0E0E0);
+            ctx.malilib$drawOutline(this.x, this.y, this.width, this.height, 0xFFE0E0E0);
         }
 
         int x1 = this.getColumnPosX(0);
@@ -131,9 +131,9 @@ public class WidgetTestBlockStateListEntry extends WidgetListEntrySortable<GuiTe
 //            this.drawString(drawContext, x2 + 24, y, color, this.entry.state().toString());
 
             y += 3;
-            ctx.drawRect(x1, y, iconSize, iconSize, 0x20FFFFFF); // light background for the item
+            ctx.malilib$drawRect(x1, y, iconSize, iconSize, 0x20FFFFFF); // light background for the item
             // scale: 0.625f ?
-            ctx.renderModel(x1, y + 2, iconSize, this.entry.state(), 0.75f, 0.0F);
+            ctx.malilib$renderModel(x1, y + 2, iconSize, this.entry.state(), 0.75f, 0.0F);
             y += 3;
         }
 

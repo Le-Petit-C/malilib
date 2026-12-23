@@ -193,13 +193,13 @@ public class GuiColorEditorHSV extends GuiDialogBase
     @Override
     protected void drawScreenBackground(GuiContext ctx)
     {
-        ctx.drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
+        ctx.malilib$drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
     }
 
     @Override
     protected void drawTitle(GuiContext ctx)
     {
-        ctx.drawStringWithShadow(this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
+        ctx.malilib$drawStringWithShadow(this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
     }
 
     @Override
@@ -495,28 +495,28 @@ public class GuiColorEditorHSV extends GuiDialogBase
         int cw = 32;
         int ch = 32;
 
-        ctx.drawOutline(x, y, w, h, 0xC0FFFFFF); // H
+        ctx.malilib$drawOutline(x, y, w, h, 0xC0FFFFFF); // H
         y += yd;
-        ctx.drawOutline(x, y, w, h, 0xC0FFFFFF); // S
+        ctx.malilib$drawOutline(x, y, w, h, 0xC0FFFFFF); // S
         y += yd;
-        ctx.drawOutline(x, y, w, h, 0xC0FFFFFF); // V
+        ctx.malilib$drawOutline(x, y, w, h, 0xC0FFFFFF); // V
         y += yd;
-        ctx.drawOutline(x, y, w, h, 0xC0FFFFFF); // R
+        ctx.malilib$drawOutline(x, y, w, h, 0xC0FFFFFF); // R
         y += yd;
-        ctx.drawOutline(x, y, w, h, 0xC0FFFFFF); // G
+        ctx.malilib$drawOutline(x, y, w, h, 0xC0FFFFFF); // G
         y += yd;
-        ctx.drawOutline(x, y, w, h, 0xC0FFFFFF); // B
+        ctx.malilib$drawOutline(x, y, w, h, 0xC0FFFFFF); // B
         y += yd;
-        ctx.drawOutline(x, y, w, h, 0xC0FFFFFF); // A
+        ctx.malilib$drawOutline(x, y, w, h, 0xC0FFFFFF); // A
 
         x = this.xHS;
         y = this.yHS;
         w = this.sizeHS;
         h = this.sizeHS;
 
-        ctx.drawOutline(x - 1, y - 1, w + 2, h + 2, 0xC0FFFFFF);                      // main color selector
-        ctx.drawOutline(cx - 1, cy - 1, cw + 2, ch + 2, 0xC0FFFFFF);                  // current color indicator
-        ctx.drawOutline(this.xHFullSV, y - 1, this.widthHFullSV, this.sizeHS + 2, 0xC0FFFFFF); // Hue vertical/full value
+        ctx.malilib$drawOutline(x - 1, y - 1, w + 2, h + 2, 0xC0FFFFFF);                      // main color selector
+        ctx.malilib$drawOutline(cx - 1, cy - 1, cw + 2, ch + 2, 0xC0FFFFFF);                  // current color indicator
+        ctx.malilib$drawOutline(this.xHFullSV, y - 1, this.widthHFullSV, this.sizeHS + 2, 0xC0FFFFFF); // Hue vertical/full value
 
         // Full SV Square --
         int r = (int) (this.relR * 255f);
@@ -533,7 +533,7 @@ public class GuiColorEditorHSV extends GuiDialogBase
 //        final int[] colorPair = this.getColorPairForSelector();
         this.generateDynamicTextureForHSVSelector();
 
-        ctx.addSimpleElement(new MaLiLibTexturedGuiElement(
+        ctx.malilib$addSimpleElement(new MaLiLibTexturedGuiElement(
                 GuiPipeline.TEXTURED,
                 TextureSetup.singleTexture(
                         this.dynamicTexture.getRight().textureView(),
@@ -545,7 +545,7 @@ public class GuiColorEditorHSV extends GuiDialogBase
                 0, 256 * 0.00390625F,
                 0, 256 * 0.00390625F,
                 -1,
-                ctx.peekLastScissor()
+                ctx.malilib$peekLastScissor()
         ));
 
 //	    ctx.addSimpleElement(new MaLiLibHSV4ColorGradientGuiElement(
@@ -559,42 +559,42 @@ public class GuiColorEditorHSV extends GuiDialogBase
 
         // Element Selectors --
         // Current color indicator
-	    ctx.addSimpleElement(new MaLiLibHSV1ColorIndicatorGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSV1ColorIndicatorGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
 				cx, cx + cw,
 				cy, cy + ch,
 				r, g, b, a,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
 
         // SV selection marker for saturation, horizontal marker, vertical range
         int yt = y + (int) ((1 - this.relS) * h);
 
         // SV selection marker for saturation, horizontal marker, vertical range
-	    ctx.addSimpleElement(new MaLiLibHSV1ColorIndicatorGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSV1ColorIndicatorGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
 				x - 1, x + w + 1,
 				yt, yt + 1,
 				c, c, c, a,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
 
         // SV selection marker for value, vertical marker, horizontal range
         int xt = x + (int) (this.relV * w);
 
         // SV selection marker for value, vertical marker, horizontal range
-	    ctx.addSimpleElement(new MaLiLibHSV1ColorIndicatorGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSV1ColorIndicatorGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
 				xt, xt + 1,
 				y - 1, y + h + 1,
 				c, c, c, a,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
 
         x = this.xH;
@@ -737,14 +737,14 @@ public class GuiColorEditorHSV extends GuiDialogBase
 
     public static void renderGradientColorBar(GuiContext ctx, int x, int y, int width, int height, int colorStart, int colorEnd)
     {
-	    ctx.addSimpleElement(new MaLiLibHSV2ColorGradientGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSV2ColorGradientGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
 				x, x + width,
 				y, y + height,
 				colorStart, colorEnd,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
     }
 
@@ -799,7 +799,7 @@ public class GuiColorEditorHSV extends GuiDialogBase
     public static void renderHueBarSegment(GuiContext ctx, int x, int y, int width, int height,
             int segmentWidth, int segmentHeight, int color1, int color2)
     {
-	    ctx.addSimpleElement(new MaLiLibHSV2ColorSegmentedHueGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSV2ColorSegmentedHueGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
@@ -807,46 +807,46 @@ public class GuiColorEditorHSV extends GuiDialogBase
 				width, height,
 				segmentWidth, segmentHeight,
 				color1, color2,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
     }
 
     public static void renderHSSelector(GuiContext ctx, int xStart, int yStart, int width, int height, float hue)
     {
-	    ctx.addSimpleElement(new MaLiLibHSVColorSelectorGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSVColorSelectorGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
 				xStart, yStart,
 				width, height,
 				hue,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
     }
 
     public static void renderBarMarkerHorizontalBar(GuiContext ctx, int x, int y, int barWidth, int barHeight, float value)
     {
-	    ctx.addSimpleElement(new MaLiLibHSVColorHorizontalBarMarkerGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSVColorHorizontalBarMarkerGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
 				x, y,
 				barWidth, barHeight,
 				value,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
     }
 
     public static void renderBarMarkerVerticalBar(GuiContext ctx, int x, int y, int barWidth, int barHeight, float value)
     {
-	    ctx.addSimpleElement(new MaLiLibHSVColorVerticalBarMarkerGuiElement(
+	    ctx.malilib$addSimpleElement(new MaLiLibHSVColorVerticalBarMarkerGuiElement(
                 GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				new Matrix3x2f(ctx.pose()),
 				x, y,
 				barWidth, barHeight,
 				value,
-				ctx.peekLastScissor())
+				ctx.malilib$peekLastScissor())
         );
     }
 

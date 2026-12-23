@@ -62,7 +62,7 @@ public class WidgetHoverInfo extends WidgetBase implements IHoverable
     public void postRenderHovered(GuiContext ctx, boolean selected)
     {
         super.postRenderHovered(ctx, selected);
-        ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), this.lines);
+        ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), this.lines);
     }
 
     @Override

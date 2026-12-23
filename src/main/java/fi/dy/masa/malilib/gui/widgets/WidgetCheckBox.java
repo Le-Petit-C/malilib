@@ -108,7 +108,7 @@ public class WidgetCheckBox extends WidgetBase
 
         if (this.hoverInfo.isEmpty() == false)
         {
-            ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), this.hoverInfo);
+            ctx.malilib$drawHoverText(ctx.mouseX(), ctx.mouseY(), this.hoverInfo);
         }
     }
 }
